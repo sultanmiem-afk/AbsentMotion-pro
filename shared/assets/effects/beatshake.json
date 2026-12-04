@@ -66,5 +66,47 @@
    "step": 1
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float beat;\nuniform float beatTime;\nuniform float beatIndex;\nuniform float strength;\nuniform float decay;\nuniform float beats;\nuniform float offset;\nuniform float bpm;\nuniform float frequency;\nfloat hash(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }\nhalf4 main(float2 xy) {\n    float a = hash(beatIndex) * 6.2831853;\n    float w = sin(beatTime * frequency * 6.2831853);\n    float v = sin(beatTime * frequency * 8.6079 + 1.7);\n    float2 d = (float2(cos(a), sin(a)) * w + float2(-sin(a), cos(a)) * v * 0.5) * strength * beat * min(size.x, size.y);\n    return image.eval(xy - d);\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float beat;\nuniform float beatTime;\nuniform float beatIndex;\nuniform float strength;\nuniform float decay;\nuniform float beats;\nuniform float offset;\nuniform float bpm;\nuniform float frequency;\nfloat hash(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }\nhalf4 main(float2 xy) {\n    float a = hash(beatIndex) * 6.2831853;\n    float w = sin(beatTime * frequency * 6.2831853);\n    float v = sin(beatTime * frequency * 8.6079 + 1.7);\n    float2 d = (float2(cos(a), sin(a)) * w + float2(-sin(a), cos(a)) * v * 0.5) * strength * beat * min(size.x, size.y);\n    return image.eval(xy - d);\n}\n",
+ "presets": [
+  {
+   "name": "Soft Beat",
+   "params": {
+    "strength": 0.018,
+    "frequency": 8,
+    "decay": 0.65,
+    "beats": 0,
+    "bpm": 120
+   }
+  },
+  {
+   "name": "Punch Beat",
+   "params": {
+    "strength": 0.09,
+    "frequency": 18,
+    "decay": 0.28,
+    "beats": 0,
+    "bpm": 120
+   }
+  },
+  {
+   "name": "Phonk Beat",
+   "params": {
+    "strength": 0.16,
+    "frequency": 26,
+    "decay": 0.22,
+    "beats": 1,
+    "bpm": 140
+   }
+  },
+  {
+   "name": "Every Fourth",
+   "params": {
+    "strength": 0.12,
+    "frequency": 16,
+    "decay": 0.42,
+    "beats": 2,
+    "bpm": 120
+   }
+  }
+ ]
 }
