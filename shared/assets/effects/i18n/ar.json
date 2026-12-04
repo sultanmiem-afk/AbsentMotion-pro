@@ -255,6 +255,11 @@
     "strength": {
      "label": "القوة"
     }
+   },
+   "presets": {
+    "Impact Blur": "ضبابية الصدمة",
+    "Soft Beat Blur": "ضبابية إيقاع ناعمة",
+    "Half-Time Blur": "ضبابية نصف الإيقاع"
    }
   },
   "beatflash": {
@@ -313,6 +318,11 @@
     "strength": {
      "label": "القوة"
     }
+   },
+   "presets": {
+    "Glitch Punch": "ضربة تشويش",
+    "Digital Stutter": "تقطيع رقمي",
+    "Soft Digital": "رقمي ناعم"
    }
   },
   "beatglow": {
@@ -348,6 +358,11 @@
     "threshold": {
      "label": "العتبة"
     }
+   },
+   "presets": {
+    "Neon Impact": "وهج نيون",
+    "White Flash Glow": "وهج وميض أبيض",
+    "Dream Pulse": "نبض حالم"
    }
   },
   "beatpulse": {
@@ -374,6 +389,11 @@
     "strength": {
      "label": "القوة"
     }
+   },
+   "presets": {
+    "Hard Pulse": "نبض قوي",
+    "Soft Pulse": "نبض ناعم",
+    "Reverse Pulse": "نبض عكسي"
    }
   },
   "beatrgbsplit": {
@@ -403,6 +423,11 @@
     "strength": {
      "label": "القوة"
     }
+   },
+   "presets": {
+    "RGB Impact": "فصل ألوان الصدمة",
+    "Diagonal RGB": "فصل قطري للألوان",
+    "Soft Chromatic": "انحراف لوني ناعم"
    }
   },
   "beatrotate": {
@@ -490,6 +515,11 @@
     "strength": {
      "label": "القوة"
     }
+   },
+   "presets": {
+    "Punch Zoom": "تقريب الصدمة",
+    "Micro Zoom": "تقريب خفيف",
+    "Reverse Zoom": "تقريب عكسي"
    }
   },
   "bend": {
@@ -565,6 +595,11 @@
     "stretch": {
      "label": "التمديد"
     }
+   },
+   "presets": {
+    "Pixel Break": "تفكك البكسلات",
+    "Wide Shards": "شظايا عريضة",
+    "Fine Disintegrate": "تفكك دقيق"
    }
   },
   "blocknoise": {
@@ -2152,6 +2187,11 @@
     "seed": {
      "label": "البذرة"
     }
+   },
+   "presets": {
+    "Film Dissolve": "تلاشي سينمائي",
+    "Fine Grain Reveal": "كشف بحبيبات ناعمة",
+    "Chunky Reveal": "كشف بكتل"
    }
   },
   "dots": {
@@ -6577,6 +6617,11 @@
       "دقيقة"
      ]
     }
+   },
+   "presets": {
+    "Clock Sweep": "مسح الساعة",
+    "Reverse Sweep": "مسح عكسي",
+    "Starburst Reveal": "كشف نجمي"
    }
   },
   "randomdisplace": {
