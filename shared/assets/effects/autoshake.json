@@ -97,5 +97,77 @@
     ]
    }
   }
+ ],
+ "presets": [
+  {
+   "name": "Micro Shake",
+   "params": {
+    "magnitude": 8,
+    "frequency": 9,
+    "slack": 0.1,
+    "angle": 45,
+    "zshake": 0
+   }
+  },
+  {
+   "name": "Handheld",
+   "params": {
+    "magnitude": 18,
+    "frequency": 3.2,
+    "slack": 0.55,
+    "angle": 45,
+    "zshake": 0
+   }
+  },
+  {
+   "name": "Cinematic",
+   "params": {
+    "magnitude": 12,
+    "frequency": 2.2,
+    "slack": 0.7,
+    "angle": 20,
+    "zshake": 2
+   }
+  },
+  {
+   "name": "Aggressive",
+   "params": {
+    "magnitude": 85,
+    "frequency": 11,
+    "slack": 0.08,
+    "angle": 45,
+    "zshake": 12
+   }
+  },
+  {
+   "name": "Phonk Impact",
+   "params": {
+    "magnitude": 110,
+    "frequency": 14,
+    "slack": 0.04,
+    "angle": 45,
+    "zshake": 28
+   }
+  },
+  {
+   "name": "Subtle Drift",
+   "params": {
+    "magnitude": 5,
+    "frequency": 1.2,
+    "slack": 0.85,
+    "angle": 0,
+    "zshake": 0
+   }
+  },
+  {
+   "name": "Earth Tremor",
+   "params": {
+    "magnitude": 42,
+    "frequency": 5.5,
+    "slack": 0.25,
+    "angle": 90,
+    "zshake": 8
+   }
+  }
  ]
 }
