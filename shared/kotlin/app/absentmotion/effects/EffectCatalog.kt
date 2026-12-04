@@ -85,7 +85,10 @@ data class EffectCatalog(
             shownAddedEffects = store.shownEffects, shownAddedCreators = store.shownCreators)
     }
 
-    fun bytes(path: String?): ByteArray? = path?.let { p -> runCatching { (addedPictures[p]?.inputStream() ?: open?.invoke(p))?.use { it.readBytes() } }.getOrNull() }
+    fun bytes(path: String?): ByteArray? = path?.let { p ->
+        fun read(asset: String) = runCatching { (addedPictures[asset]?.inputStream() ?: open?.invoke(asset))?.use { it.readBytes() } }.getOrNull()
+        read(p) ?: PRESET_THUMBNAIL.matchEntire(p)?.groupValues?.get(1)?.let { key -> read("thumb/$key.webp") }
+    }
 
     fun drawable(path: String?): Drawable? = bytes(path)?.let { bytes ->
         runCatching {
@@ -108,6 +111,8 @@ data class EffectCatalog(
     }
 
     companion object {
+        private val PRESET_THUMBNAIL = Regex("""^thumb/([a-z0-9_-]+)\.[a-z0-9-]+\.webp$""")
+
         val Categories = linkedMapOf("color" to "Color & Light", "drawing" to "Drawing & Edge", "blur" to "Blur", "distort" to "Distortion/Warp",
             "procedural" to "Procedural", "3d" to "3D", "move" to "Move/Transform", "repeat" to "Repeat", "key" to "Matte/Mask/Key",
             "opacity" to "Opacity/Visibility", "text" to "Text", "other" to "Other")
