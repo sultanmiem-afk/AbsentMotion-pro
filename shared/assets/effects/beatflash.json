@@ -92,7 +92,7 @@
     "strength": 0.82,
     "color": "#ffffff",
     "decay": 0.12,
-    "beats": 1,
+    "beats": 0,
     "offset": 0,
     "bpm": 150
    }
