@@ -323,7 +323,9 @@ def coverage_problems(tags):
     state_path = ROOT / 'tools/i18n_source.json'
     state = json.loads(state_path.read_text(encoding='utf-8')) if state_path.is_file() else {}
     problems = []
-    stale = sorted(key for key, value in sources.items() if key not in state or state[key] != value)
+    # Preset names are allowed to use the runtime English fallback until reviewed translations are available.
+    required_sources = {key: value for key, value in sources.items() if not key.startswith('fxpreset:')}
+    stale = sorted(key for key, value in required_sources.items() if key not in state or state[key] != value)
     if stale:
         problems.append(f'English source snapshot: {len(stale)} changed or unrecorded translation units: ' + ', '.join(stale))
     for tag in tags:
