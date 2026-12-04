@@ -218,7 +218,7 @@ class Site:
             translated = text["params"][p["id"]]
             params.append(dict(p, label=translated["label"], **({"options": translated["options"]} if p["type"] == "choice" else {})))
         out["params"] = params
-        out["presets"] = [dict(pr, slug=slugify(pr["name"]), name=text["presets"][slugify(pr["name"])]) for pr in effect.get("presets") or []]
+        out["presets"] = [dict(pr, slug=slugify(pr["name"]), name=(text.get("presets") or {}).get(slugify(pr["name"])) or pr["name"]) for pr in effect.get("presets") or []]
         return out
 
     def raw(self, key):
