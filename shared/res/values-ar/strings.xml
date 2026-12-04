@@ -1921,6 +1921,13 @@
     <string name="timing_ramp_jump_cut">قطع قافز</string>
     <string name="timing_ramp_flash_in">وميض دخول</string>
     <string name="timing_ramp_flash_out">وميض الخروج</string>
+    <string name="timing_ramp_ease_in">تسارع تدريجي</string>
+    <string name="timing_ramp_ease_out">تباطؤ تدريجي</string>
+    <string name="timing_ramp_pulse">نبضة</string>
+    <string name="timing_ramp_double_hit">ضربتان</string>
+    <string name="timing_ramp_phonk">فونك</string>
+    <string name="timing_ramp_cinematic">سينمائي</string>
+    <string name="timing_ramp_snap">خطفة</string>
     <string name="ai_remove_background">إزالة الخلفية</string>
     <string name="ai_reduce_noise">تقليل الضوضاء</string>
     <string name="history_undid">تم التراجع عن: %1$s</string>
