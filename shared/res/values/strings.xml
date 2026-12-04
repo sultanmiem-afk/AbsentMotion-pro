@@ -1835,6 +1835,13 @@
     <string name="timing_ramp_jump_cut">Jump Cut</string>
     <string name="timing_ramp_flash_in">Flash In</string>
     <string name="timing_ramp_flash_out">Flash Out</string>
+    <string name="timing_ramp_ease_in">Ease In</string>
+    <string name="timing_ramp_ease_out">Ease Out</string>
+    <string name="timing_ramp_pulse">Pulse</string>
+    <string name="timing_ramp_double_hit">Double Hit</string>
+    <string name="timing_ramp_phonk">Phonk</string>
+    <string name="timing_ramp_cinematic">Cinematic</string>
+    <string name="timing_ramp_snap">Snap</string>
     <string name="audio_slope_12" translatable="false">12 dB/oct</string>
     <string name="audio_slope_24" translatable="false">24 dB/oct</string>
     <string name="ai_remove_background">Remove Background</string>

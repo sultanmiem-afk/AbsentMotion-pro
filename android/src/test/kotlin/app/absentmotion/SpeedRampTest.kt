@@ -44,7 +44,14 @@ class SpeedRampTest {
         }
         assertEquals(4f, speeds(SpeedRamp.JumpCut).max())
         assertEquals(1f, speeds(SpeedRamp.JumpCut).first())
-        assertEquals(listOf("Montage", "Hero", "Bullet", "JumpCut", "FlashIn", "FlashOut"), SpeedRamp.entries.map { it.name })
+        assertEquals(listOf("Montage", "Hero", "Bullet", "JumpCut", "FlashIn", "FlashOut", "EaseIn", "EaseOut", "Pulse", "DoubleHit", "Phonk", "Cinematic", "Snap"), SpeedRamp.entries.map { it.name })
+        assertTrue(speeds(SpeedRamp.EaseIn).first() < speeds(SpeedRamp.EaseIn).last())
+        assertTrue(speeds(SpeedRamp.EaseOut).first() > speeds(SpeedRamp.EaseOut).last())
+        assertTrue(speeds(SpeedRamp.Pulse).count { it > 1f } == 2)
+        assertTrue(speeds(SpeedRamp.DoubleHit).count { it > 1f } == 2)
+        assertTrue(speeds(SpeedRamp.Phonk).count { it > 1f } >= 3)
+        assertTrue(speeds(SpeedRamp.Cinematic).min() < 1f)
+        assertEquals(4f, speeds(SpeedRamp.Snap).max())
     }
 
     private fun Layer.ramped(ramp: SpeedRamp) = withSpeedCurve(ramp.curve.map { it.copy(ease = null) })

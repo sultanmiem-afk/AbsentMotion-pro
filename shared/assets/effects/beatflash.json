@@ -62,5 +62,40 @@
    "step": 1
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float beat;\nuniform float beatTime;\nuniform float beatIndex;\nuniform float strength;\nuniform float decay;\nuniform float beats;\nuniform float offset;\nuniform float bpm;\nlayout(color) uniform half4 color;\nhalf4 main(float2 xy) {\n    half4 c = image.eval(xy);\n    half k = half(clamp(strength * beat, 0.0, 1.0)) * color.a;\n    return half4(mix(c.rgb, color.rgb * c.a, k), c.a);\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float beat;\nuniform float beatTime;\nuniform float beatIndex;\nuniform float strength;\nuniform float decay;\nuniform float beats;\nuniform float offset;\nuniform float bpm;\nlayout(color) uniform half4 color;\nhalf4 main(float2 xy) {\n    half4 c = image.eval(xy);\n    half k = half(clamp(strength * beat, 0.0, 1.0)) * color.a;\n    return half4(mix(c.rgb, color.rgb * c.a, k), c.a);\n}\n",
+ "presets": [
+  {
+   "name": "White Flash",
+   "params": {
+    "strength": 0.95,
+    "color": "#ffffff",
+    "decay": 0.22,
+    "beats": 0,
+    "offset": 0,
+    "bpm": 120
+   }
+  },
+  {
+   "name": "Soft Flash",
+   "params": {
+    "strength": 0.48,
+    "color": "#ffffff",
+    "decay": 0.52,
+    "beats": 0,
+    "offset": 0,
+    "bpm": 110
+   }
+  },
+  {
+   "name": "Flash Burst",
+   "params": {
+    "strength": 0.82,
+    "color": "#ffffff",
+    "decay": 0.12,
+    "beats": 0,
+    "offset": 0,
+    "bpm": 150
+   }
+  }
+ ]
 }

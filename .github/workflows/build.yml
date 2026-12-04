@@ -65,6 +65,13 @@ jobs:
         run: ./gradlew :app:assembleFossRelease --no-daemon
       - name: Check unsigned APK packaging
         run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/foss/release/*.apk
+      - name: Sign installable test APK
+        run: |
+          keytool -genkeypair -keystore /tmp/absentmotion-test.keystore -storepass android -keypass android -alias absentmotion-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AbsentMotion Test Build,O=AbsentMotion,C=US"
+          for apk in android/build/outputs/apk/foss/release/*.apk; do
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks /tmp/absentmotion-test.keystore --ks-key-alias absentmotion-test --ks-pass pass:android --key-pass pass:android "$apk"
+          done
+          python3 tools/apk_check.py --any-signer android/build/outputs/apk/foss/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: foss-apk
@@ -117,6 +124,13 @@ jobs:
         run: ./gradlew :app:assembleCompatRelease :app:assembleCompat32Release --no-daemon
       - name: Check unsigned APK packaging
         run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/compat/release/*.apk android/build/outputs/apk/compat32/release/*.apk
+      - name: Sign installable test APKs
+        run: |
+          keytool -genkeypair -keystore /tmp/absentmotion-test.keystore -storepass android -keypass android -alias absentmotion-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AbsentMotion Test Build,O=AbsentMotion,C=US"
+          for apk in android/build/outputs/apk/compat/release/*.apk android/build/outputs/apk/compat32/release/*.apk; do
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks /tmp/absentmotion-test.keystore --ks-key-alias absentmotion-test --ks-pass pass:android --key-pass pass:android "$apk"
+          done
+          python3 tools/apk_check.py --any-signer android/build/outputs/apk/compat/release/*.apk android/build/outputs/apk/compat32/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: compat-apk
@@ -173,6 +187,13 @@ jobs:
           for apk in android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk; do mv "$apk" "${apk%-release*}-x86_64-release${apk##*-release}"; done
       - name: Check unsigned APK packaging
         run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk
+      - name: Sign installable test APKs
+        run: |
+          keytool -genkeypair -keystore /tmp/absentmotion-test.keystore -storepass android -keypass android -alias absentmotion-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AbsentMotion Test Build,O=AbsentMotion,C=US"
+          for apk in android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk; do
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks /tmp/absentmotion-test.keystore --ks-key-alias absentmotion-test --ks-pass pass:android --key-pass pass:android "$apk"
+          done
+          python3 tools/apk_check.py --any-signer android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: x86_64-apk

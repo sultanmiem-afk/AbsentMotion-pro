@@ -61,5 +61,40 @@
    "max": 2000,
    "step": 1
   }
+ ],
+ "presets": [
+  {
+   "name": "Fine Jitter",
+   "params": {
+    "angle": 45,
+    "frequency": 24,
+    "magnitude": 5,
+    "seed": 0.21,
+    "slack": 0.05,
+    "zjitter": 0
+   }
+  },
+  {
+   "name": "Hard Jitter",
+   "params": {
+    "angle": 45,
+    "frequency": 48,
+    "magnitude": 38,
+    "seed": 0.63,
+    "slack": 0.02,
+    "zjitter": 4
+   }
+  },
+  {
+   "name": "Directional Jitter",
+   "params": {
+    "angle": 90,
+    "frequency": 30,
+    "magnitude": 22,
+    "seed": 0.37,
+    "slack": 0.12,
+    "zjitter": 0
+   }
+  }
  ]
 }

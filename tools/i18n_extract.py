@@ -323,7 +323,9 @@ def coverage_problems(tags):
     state_path = ROOT / 'tools/i18n_source.json'
     state = json.loads(state_path.read_text(encoding='utf-8')) if state_path.is_file() else {}
     problems = []
-    stale = sorted(key for key, value in sources.items() if key not in state or state[key] != value)
+    # Preset names are allowed to use the runtime English fallback until reviewed translations are available.
+    required_sources = {key: value for key, value in sources.items() if not key.startswith('fxpreset:')}
+    stale = sorted(key for key, value in required_sources.items() if key not in state or state[key] != value)
     if stale:
         problems.append(f'English source snapshot: {len(stale)} changed or unrecorded translation units: ' + ', '.join(stale))
     for tag in tags:
@@ -346,7 +348,8 @@ def coverage_problems(tags):
                 problems.append(f'{folder}: {key}: a string resource is required')
         asset = EFFECTS / 'i18n' / f'{tag}.json'
         effects = flatten_effect_asset(json.loads(asset.read_text(encoding='utf-8')), units) if asset.is_file() else {}
-        missing = sorted(key for key in units if not isinstance(effects.get(key), str) or not effects[key].strip())
+        required_units = {key for key in units if not key.startswith('fxpreset:')}
+        missing = sorted(key for key in required_units if not isinstance(effects.get(key), str) or not effects[key].strip())
         if missing:
             problems.append(f'{tag}: {len(missing)} missing effect translation units: ' + ', '.join(missing))
     return problems

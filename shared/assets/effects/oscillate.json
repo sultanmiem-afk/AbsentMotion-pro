@@ -69,5 +69,51 @@
    "max": 1000,
    "step": 0.01
   }
+ ],
+ "presets": [
+  {
+   "name": "Side to Side",
+   "params": {
+    "direction": 0,
+    "angle": 0,
+    "frequency": 3,
+    "magnitude": 24,
+    "wave": 0,
+    "phase": 0
+   }
+  },
+  {
+   "name": "Vertical Bounce",
+   "params": {
+    "direction": 0,
+    "angle": 90,
+    "frequency": 2.5,
+    "magnitude": 32,
+    "wave": 1,
+    "phase": 0
+   }
+  },
+  {
+   "name": "Orbit Shake",
+   "params": {
+    "direction": 2,
+    "angle": 45,
+    "frequency": 2,
+    "magnitude": 18,
+    "wave": 0,
+    "phase": 0
+   }
+  },
+  {
+   "name": "Depth Pulse",
+   "params": {
+    "direction": 1,
+    "angle": 0,
+    "frequency": 2,
+    "magnitude": 26,
+    "wave": 0,
+    "phase": 0
+   }
+  }
  ]
 }
