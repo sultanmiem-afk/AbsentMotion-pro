@@ -45,5 +45,34 @@
     "Triangle"
    ]
   }
+ ],
+ "presets": [
+  {
+   "name": "Soft Flash Pulse",
+   "params": {
+    "frequency": 1.2,
+    "strength": 0.55,
+    "phase": 0,
+    "wave": 0
+   }
+  },
+  {
+   "name": "Gentle Strobe",
+   "params": {
+    "frequency": 1.8,
+    "strength": 0.72,
+    "phase": 0,
+    "wave": 1
+   }
+  },
+  {
+   "name": "Strobe",
+   "params": {
+    "frequency": 2.5,
+    "strength": 0.9,
+    "phase": 0,
+    "wave": 1
+   }
+  }
  ]
 }
