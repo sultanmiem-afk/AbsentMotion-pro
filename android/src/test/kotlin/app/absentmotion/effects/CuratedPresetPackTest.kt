@@ -50,6 +50,8 @@ class CuratedPresetPackTest {
             "chromaticzoomblur" to listOf("Rainbow Punch", "Neon Pull", "Subtle Chromatic"),
             "spinblur" to listOf("Quick Spin", "Orbit Sweep", "Gentle Twist"),
             "shutterblur" to listOf("Crisp Shutter", "Natural Shutter", "Long Trail"),
+            "zoomstreaks" to listOf("Turbo Zoom Trails", "Bright Zoom Burst", "Soft Zoom Echo"),
+            "spinstreaks" to listOf("Arc Spin Trails", "Full Spin Burst", "Soft Orbit Trails"),
             "wipe" to listOf("Left To Right", "Bottom Reveal", "Diagonal Soft Reveal"),
             "pagecurl" to listOf("Corner Page Turn", "Wide Paper Curl", "Quick Page Flip"),
             "flip" to listOf("Horizontal Card Flip", "Vertical Card Flip", "Diagonal Flip"),
@@ -77,7 +79,7 @@ class CuratedPresetPackTest {
 
     @Test fun newMotionAndTransitionPresetsHaveArabicNames() {
         val translations = JSONObject(File(assets, "i18n/ar.json").readText()).getJSONObject("effects")
-        val ids = listOf("motionblur", "directionalblur", "radialblur", "chromaticzoomblur", "spinblur", "shutterblur", "wipe", "pagecurl", "flip", "polar")
+        val ids = listOf("motionblur", "directionalblur", "radialblur", "chromaticzoomblur", "spinblur", "shutterblur", "zoomstreaks", "spinstreaks", "wipe", "pagecurl", "flip", "polar")
         for (id in ids) {
             val names = translations.getJSONObject(id).getJSONObject("presets")
             assertTrue("$id has three translated preset names", names.length() >= 3)
