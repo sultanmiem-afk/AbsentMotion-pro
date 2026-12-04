@@ -18,6 +18,8 @@ class CuratedPresetPackTest {
             "beatzoom" to listOf("Punch Zoom", "Micro Zoom", "Reverse Zoom"),
             "beatrgbsplit" to listOf("RGB Impact", "Diagonal RGB", "Soft Chromatic"),
             "beatpulse" to listOf("Hard Pulse", "Soft Pulse", "Reverse Pulse"),
+            "beatflash" to listOf("White Flash", "Soft Flash", "Flash Burst"),
+            "pulseopacity" to listOf("Soft Flash Pulse", "Gentle Strobe", "Strobe"),
         )
         for ((id, names) in expected) {
             assertEquals(id, names, catalog.find("absent.$id")!!.presets.map { it.name })
@@ -40,9 +42,17 @@ class CuratedPresetPackTest {
         }
     }
 
+    @Test fun strobePresetsStayAtOrBelowThreeFlashesPerSecond() {
+        val strobe = catalog.find("absent.pulseopacity")!!
+        for (preset in strobe.presets) {
+            val frequency = preset.values["frequency"]!!.toFloat()
+            assertTrue("${preset.name} uses a restrained flash rate", frequency <= 3f)
+        }
+    }
+
     @Test fun arabicPresetNamesAreAvailable() {
         val translations = JSONObject(File(assets, "i18n/ar.json").readText()).getJSONObject("effects")
-        for (id in listOf("beatglitch", "beatblur", "beatglow", "beatzoom", "beatrgbsplit", "beatpulse", "radialwipe", "blockdissolve", "dissolve")) {
+        for (id in listOf("beatglitch", "beatblur", "beatglow", "beatzoom", "beatrgbsplit", "beatpulse", "beatflash", "pulseopacity", "radialwipe", "blockdissolve", "dissolve")) {
             assertTrue("$id has Arabic preset translations", translations.getJSONObject(id).getJSONObject("presets").length() == 3)
         }
     }
