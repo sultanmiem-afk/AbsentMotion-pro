@@ -368,6 +368,13 @@ enum class SpeedRamp(@StringRes val label: Int, val points: List<Pair<Float, Flo
     JumpCut(R.string.timing_ramp_jump_cut, listOf(0f to 1f, 0.4f to 1f, 0.5f to 4f, 0.6f to 1f, 1f to 1f)),
     FlashIn(R.string.timing_ramp_flash_in, listOf(0f to 4f, 0.4f to 1f, 1f to 1f)),
     FlashOut(R.string.timing_ramp_flash_out, listOf(0f to 1f, 0.6f to 1f, 1f to 4f)),
+    EaseIn(R.string.timing_ramp_ease_in, listOf(0f to 0.25f, 0.35f to 0.45f, 0.7f to 1.4f, 1f to 3f)),
+    EaseOut(R.string.timing_ramp_ease_out, listOf(0f to 3f, 0.3f to 1.4f, 0.65f to 0.45f, 1f to 0.25f)),
+    Pulse(R.string.timing_ramp_pulse, listOf(0f to 1f, 0.22f to 3.5f, 0.5f to 0.35f, 0.78f to 3.5f, 1f to 1f)),
+    DoubleHit(R.string.timing_ramp_double_hit, listOf(0f to 1f, 0.18f to 3.5f, 0.34f to 0.35f, 0.56f to 3.5f, 0.74f to 0.35f, 1f to 1f)),
+    Phonk(R.string.timing_ramp_phonk, listOf(0f to 1f, 0.15f to 4f, 0.3f to 0.25f, 0.5f to 3.5f, 0.65f to 0.25f, 0.82f to 4f, 1f to 1f)),
+    Cinematic(R.string.timing_ramp_cinematic, listOf(0f to 1f, 0.35f to 0.5f, 0.65f to 0.5f, 1f to 2.5f)),
+    Snap(R.string.timing_ramp_snap, listOf(0f to 1f, 0.45f to 1f, 0.5f to 4f, 0.55f to 0.4f, 1f to 1f)),
 }
 
 const val RAMP_EASE = "cubicBezier 0.42 0.0 0.58 1.0"
