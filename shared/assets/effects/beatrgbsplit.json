@@ -65,5 +65,37 @@
    "step": 1
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float beat;\nuniform float beatTime;\nuniform float beatIndex;\nuniform float strength;\nuniform float decay;\nuniform float beats;\nuniform float offset;\nuniform float bpm;\nuniform float angle;\nhalf4 main(float2 xy) {\n    float a = radians(angle);\n    float2 d = float2(cos(a), sin(a)) * strength * beat * min(size.x, size.y);\n    half4 r = image.eval(xy + d);\n    half4 g = image.eval(xy);\n    half4 b = image.eval(xy - d);\n    return half4(r.r, g.g, b.b, max(max(r.a, g.a), b.a));\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float beat;\nuniform float beatTime;\nuniform float beatIndex;\nuniform float strength;\nuniform float decay;\nuniform float beats;\nuniform float offset;\nuniform float bpm;\nuniform float angle;\nhalf4 main(float2 xy) {\n    float a = radians(angle);\n    float2 d = float2(cos(a), sin(a)) * strength * beat * min(size.x, size.y);\n    half4 r = image.eval(xy + d);\n    half4 g = image.eval(xy);\n    half4 b = image.eval(xy - d);\n    return half4(r.r, g.g, b.b, max(max(r.a, g.a), b.a));\n}\n",
+ "presets": [
+  {
+   "name": "RGB Impact",
+   "params": {
+    "strength": 0.12,
+    "angle": 0,
+    "decay": 0.2,
+    "beats": 0,
+    "bpm": 140
+   }
+  },
+  {
+   "name": "Diagonal RGB",
+   "params": {
+    "strength": 0.075,
+    "angle": 45,
+    "decay": 0.34,
+    "beats": 1,
+    "bpm": 130
+   }
+  },
+  {
+   "name": "Soft Chromatic",
+   "params": {
+    "strength": 0.035,
+    "angle": 90,
+    "decay": 0.55,
+    "beats": 2,
+    "bpm": 120
+   }
+  }
+ ]
 }
