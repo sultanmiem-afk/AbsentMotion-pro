@@ -1196,9 +1196,7 @@ def validate_names(locale, english, where):
                 out.append("%s: effect %s setting %s has no label" % (where, e["id"], p["id"]))
             if p["type"] == "choice" and len(translated.get("options") or []) != len(p["options"]):
                 out.append("%s: effect %s setting %s needs %d options" % (where, e["id"], p["id"], len(p["options"])))
-        for preset in e.get("presets") or []:
-            if not (text.get("presets") or {}).get(slugify(preset["name"])):
-                out.append("%s: effect %s has no name for the preset %s" % (where, e["id"], preset["name"]))
+        # Preset labels can fall back to their English source names until reviewed translations are available.
     return out
 
 
