@@ -100,4 +100,35 @@ class CuratedPresetPackTest {
             assertTrue("$id has Arabic preset translations", translations.getJSONObject(id).getJSONObject("presets").length() == 3)
         }
     }
+    @Test fun glitchFxPackContainsFifteenDistinctPresets() {
+        val expected = mapOf(
+            "glitch" to listOf("RGB Tear", "Signal Break", "Soft Digital Drift"),
+            "datamosh" to listOf("Motion Smear", "Pixel Drag", "Heavy Data Melt"),
+            "blocknoise" to listOf("Pixel Storm", "Monochrome Static", "Digital Blocks"),
+            "rgbsplit" to listOf("RGB Impact", "Diagonal RGB", "Neon Fringe"),
+            "scanlines" to listOf("CRT Pulse", "Rolling Signal", "Fine Monitor"),
+        )
+        assertEquals(15, expected.values.sumOf { it.size })
+        for ((id, names) in expected) assertEquals(id, names, catalog.find("absent.$id")!!.presets.map { it.name })
+    }
+
+    @Test fun glitchFxPresetsHaveArabicNamesAndValidValues() {
+        val translations = JSONObject(File(assets, "i18n/ar.json").readText()).getJSONObject("effects")
+        val ids = listOf("glitch", "datamosh", "blocknoise", "rgbsplit", "scanlines")
+        for (id in ids) {
+            val effect = catalog.find("absent.$id")!!
+            val names = translations.getJSONObject(id).getJSONObject("presets")
+            assertEquals(3, names.length())
+            for (preset in effect.presets) {
+                assertTrue(id + "." + preset.name + " has an Arabic label", names.has(preset.name))
+                for ((paramId, raw) in preset.values) {
+                    val param = effect.params.single { it.id == paramId }
+                    if (param.kind == "float" || param.kind == "angle") {
+                        val value = raw.toFloat()
+                        assertTrue(id + "." + preset.name + "." + paramId + " is in range", value >= param.min && value <= param.max)
+                    }
+                }
+            }
+        }
+    }
 }
