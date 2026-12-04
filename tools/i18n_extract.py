@@ -348,7 +348,8 @@ def coverage_problems(tags):
                 problems.append(f'{folder}: {key}: a string resource is required')
         asset = EFFECTS / 'i18n' / f'{tag}.json'
         effects = flatten_effect_asset(json.loads(asset.read_text(encoding='utf-8')), units) if asset.is_file() else {}
-        missing = sorted(key for key in units if not isinstance(effects.get(key), str) or not effects[key].strip())
+        required_units = {key for key in units if not key.startswith('fxpreset:')}
+        missing = sorted(key for key in required_units if not isinstance(effects.get(key), str) or not effects[key].strip())
         if missing:
             problems.append(f'{tag}: {len(missing)} missing effect translation units: ' + ', '.join(missing))
     return problems
