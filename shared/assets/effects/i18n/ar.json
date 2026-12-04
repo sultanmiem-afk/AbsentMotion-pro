@@ -289,6 +289,11 @@
     "strength": {
      "label": "القوة"
     }
+   },
+   "presets": {
+    "White Flash": "وميض أبيض",
+    "Soft Flash": "وميض ناعم",
+    "Flash Burst": "دفعة ومضات"
    }
   },
   "beatglitch": {
@@ -6217,6 +6222,11 @@
       "مثلثة"
      ]
     }
+   },
+   "presets": {
+    "Soft Flash Pulse": "نبض وميض ناعم",
+    "Gentle Strobe": "وميض متقطع لطيف",
+    "Strobe": "وميض متقطع"
    }
   },
   "pulsesize": {
