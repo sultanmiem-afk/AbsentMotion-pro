@@ -68,5 +68,37 @@
     ]
    }
   }
+ ],
+ "presets": [
+  {
+   "name": "Soft Swing",
+   "params": {
+    "freq": 1.2,
+    "angle1": -5,
+    "angle2": 5,
+    "phase": 0,
+    "wave": 0
+   }
+  },
+  {
+   "name": "Wild Swing",
+   "params": {
+    "freq": 4.5,
+    "angle1": -28,
+    "angle2": 28,
+    "phase": 0,
+    "wave": 1
+   }
+  },
+  {
+   "name": "Impact Swing",
+   "params": {
+    "freq": 3,
+    "angle1": -16,
+    "angle2": 16,
+    "phase": 0.25,
+    "wave": 1
+   }
+  }
  ]
 }
