@@ -42,6 +42,48 @@ class CuratedPresetPackTest {
         }
     }
 
+    @Test fun motionBlurAndTransitionPacksAreAvailable() {
+        val expected = mapOf(
+            "motionblur" to listOf("Clean Motion", "Cinematic Shutter", "Action Trail"),
+            "directionalblur" to listOf("Horizontal Rush", "Vertical Rush", "Diagonal Sweep"),
+            "radialblur" to listOf("Center Punch", "Outward Burst", "Soft Zoom"),
+            "chromaticzoomblur" to listOf("Rainbow Punch", "Neon Pull", "Subtle Chromatic"),
+            "spinblur" to listOf("Quick Spin", "Orbit Sweep", "Gentle Twist"),
+            "shutterblur" to listOf("Crisp Shutter", "Natural Shutter", "Long Trail"),
+            "wipe" to listOf("Left To Right", "Bottom Reveal", "Diagonal Soft Reveal"),
+            "pagecurl" to listOf("Corner Page Turn", "Wide Paper Curl", "Quick Page Flip"),
+            "flip" to listOf("Horizontal Card Flip", "Vertical Card Flip", "Diagonal Flip"),
+            "polar" to listOf("Polar Unroll", "Circular Unwrap", "Reverse Orbit Reveal"),
+        )
+        for ((id, names) in expected) {
+            assertEquals(id, names, catalog.find("absent.$id")!!.presets.map { it.name })
+        }
+    }
+
+    @Test fun newTransitionPresetsAnimateTheirMainParameter() {
+        val cases = listOf(
+            Triple("wipe", "Left To Right", "end"),
+            Triple("pagecurl", "Corner Page Turn", "progress"),
+            Triple("flip", "Horizontal Card Flip", "rotY"),
+            Triple("polar", "Polar Unroll", "amount"),
+        )
+        for ((id, presetName, parameter) in cases) {
+            val preset = catalog.find("absent.$id")!!.presets.single { it.name == presetName }
+            val frames = preset.keys[parameter]!!
+            assertEquals("$id starts at clip time zero", 0f, frames.first().t, 0.001f)
+            assertTrue("$id has a later end keyframe", frames.last().t > frames.first().t)
+        }
+    }
+
+    @Test fun newMotionAndTransitionPresetsHaveArabicNames() {
+        val translations = JSONObject(File(assets, "i18n/ar.json").readText()).getJSONObject("effects")
+        val ids = listOf("motionblur", "directionalblur", "radialblur", "chromaticzoomblur", "spinblur", "shutterblur", "wipe", "pagecurl", "flip", "polar")
+        for (id in ids) {
+            val names = translations.getJSONObject(id).getJSONObject("presets")
+            assertTrue("$id has three translated preset names", names.length() >= 3)
+        }
+    }
+
     @Test fun strobePresetsStayAtOrBelowThreeFlashesPerSecond() {
         val strobe = catalog.find("absent.pulseopacity")!!
         for (preset in strobe.presets) {
