@@ -56,5 +56,34 @@
    "step": 1
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float beat;\nuniform float beatTime;\nuniform float beatIndex;\nuniform float strength;\nuniform float decay;\nuniform float beats;\nuniform float offset;\nuniform float bpm;\nhalf4 main(float2 xy) {\n    float2 c = size * 0.5;\n    return image.eval(c + (xy - c) / max(1.0 + strength * beat, 0.05));\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float beat;\nuniform float beatTime;\nuniform float beatIndex;\nuniform float strength;\nuniform float decay;\nuniform float beats;\nuniform float offset;\nuniform float bpm;\nhalf4 main(float2 xy) {\n    float2 c = size * 0.5;\n    return image.eval(c + (xy - c) / max(1.0 + strength * beat, 0.05));\n}\n",
+ "presets": [
+  {
+   "name": "Punch Zoom",
+   "params": {
+    "strength": 0.38,
+    "decay": 0.2,
+    "beats": 0,
+    "bpm": 140
+   }
+  },
+  {
+   "name": "Micro Zoom",
+   "params": {
+    "strength": 0.12,
+    "decay": 0.32,
+    "beats": 0,
+    "bpm": 120
+   }
+  },
+  {
+   "name": "Reverse Zoom",
+   "params": {
+    "strength": -0.22,
+    "decay": 0.26,
+    "beats": 1,
+    "bpm": 150
+   }
+  }
+ ]
 }
