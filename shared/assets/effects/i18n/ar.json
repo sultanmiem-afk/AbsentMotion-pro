@@ -645,6 +645,11 @@
     "stretch": {
      "label": "التمديد"
     }
+   },
+   "presets": {
+    "Pixel Storm": "عاصفة البكسلات",
+    "Monochrome Static": "تشويش أحادي اللون",
+    "Digital Blocks": "كتل رقمية"
    }
   },
   "blur": {
@@ -1133,13 +1138,12 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Rainbow Punch": "ضربة قوس قزح",
+    "Neon Pull": "سحب نيون",
+    "Subtle Chromatic": "انحراف لوني خفيف"
    }
-  ,
-    "presets": {
-      "Rainbow Punch": "ضربة قوس قزح",
-      "Neon Pull": "سحب نيون",
-      "Subtle Chromatic": "انحراف لوني خفيف"
-    }
   },
   "circularripple": {
    "description": "يُنشئ تموجات دائرية تنتشر من نقطة، مثل قطرة تسقط في الماء. مع القياس على «الشاشة» يُقاس التردد والشدة ونصف القطر على الشاشة بدلًا من الطبقة.",
@@ -2005,6 +2009,11 @@
     "start": {
      "label": "البداية"
     }
+   },
+   "presets": {
+    "Motion Smear": "لطخة الحركة",
+    "Pixel Drag": "سحب البكسلات",
+    "Heavy Data Melt": "ذوبان البيانات القوي"
    }
   },
   "deepglow": {
@@ -2127,13 +2136,12 @@
       "كلا الجانبين"
      ]
     }
+   },
+   "presets": {
+    "Horizontal Rush": "اندفاع أفقي",
+    "Vertical Rush": "اندفاع عمودي",
+    "Diagonal Sweep": "مسح قطري"
    }
-  ,
-    "presets": {
-      "Horizontal Rush": "اندفاع أفقي",
-      "Vertical Rush": "اندفاع عمودي",
-      "Diagonal Sweep": "مسح قطري"
-    }
   },
   "displacementmap": {
    "description": "يستخدم ألوان الطبقة لدفع الطبقات خلفها، ثم يخفي نفسه؛ أو عند ضبط الخريطة على «الطبقة أدناه»، يدفع هذه الطبقة بواسطة الطبقة التي تحتها.",
@@ -3016,13 +3024,12 @@
     "alZ": {
      "label": "الموضع Z"
     }
+   },
+   "presets": {
+    "Horizontal Card Flip": "قلب بطاقة أفقي",
+    "Vertical Card Flip": "قلب بطاقة عمودي",
+    "Diagonal Flip": "قلب قطري"
    }
-  ,
-    "presets": {
-      "Horizontal Card Flip": "قلب بطاقة أفقي",
-      "Vertical Card Flip": "قلب بطاقة عمودي",
-      "Diagonal Flip": "قلب قطري"
-    }
   },
   "fontweight": {
    "description": "يحدد سماكة الحروف من الرفيعة إلى الثقيلة، ويمكن تحريكه بالإطارات المفتاحية. يعمل مع الخطوط المتغيّرة التي تضم كل الأوزان في ملف واحد: Roboto وRaleway وQuicksand وComfortaa وLora وBitter وOrbitron وPlayfair Display وDancing Script في قائمة الخطوط، أو خط متغيّر تستورده. أما الخطوط ذات الأوزان الثابتة فتحتفظ بمظهرها.",
@@ -3343,6 +3350,11 @@
     "seed": {
      "label": "البذرة"
     }
+   },
+   "presets": {
+    "RGB Tear": "تمزق RGB",
+    "Signal Break": "انقطاع الإشارة",
+    "Soft Digital Drift": "انحراف رقمي ناعم"
    }
   },
   "glow": {
@@ -5192,13 +5204,12 @@
     "tune": {
      "label": "الضبط"
     }
+   },
+   "presets": {
+    "Clean Motion": "حركة ناعمة",
+    "Cinematic Shutter": "غالق سينمائي",
+    "Action Trail": "أثر حركة قوي"
    }
-  ,
-    "presets": {
-      "Clean Motion": "حركة ناعمة",
-      "Cinematic Shutter": "غالق سينمائي",
-      "Action Trail": "أثر حركة قوي"
-    }
   },
   "movealongpath": {
    "description": "يضع الطبقة جزئيًا على طول مخطط الطبقة التي أسفلها مباشرة.",
@@ -5656,13 +5667,12 @@
     "frontShadow": {
      "label": "الظل الأمامي"
     }
+   },
+   "presets": {
+    "Corner Page Turn": "قلب الصفحة من الزاوية",
+    "Wide Paper Curl": "طيّة ورقية واسعة",
+    "Quick Page Flip": "قلب صفحة سريع"
    }
-  ,
-    "presets": {
-      "Corner Page Turn": "قلب الصفحة من الزاوية",
-      "Wide Paper Curl": "طيّة ورقية واسعة",
-      "Quick Page Flip": "قلب صفحة سريع"
-    }
   },
   "palettemap": {
    "description": "يحوّل كل بكسل إلى أقرب لون في لوحة ألوان: حتى ثمانية ألوان تختارها، أو لوحة تصل إلى 512 لونًا من إعداد جاهز أو من ملف تستورده. تمزج أنماط التنقيط ألوان اللوحة المتجاورة لإظهار درجات أكثر. تمزج «ألفا» الألوان المطابقة مع الطبقة الأصلية.",
@@ -6161,13 +6171,12 @@
     "mirror": {
      "label": "انعكاس"
     }
+   },
+   "presets": {
+    "Polar Unroll": "فك قطبي",
+    "Circular Unwrap": "كشف دائري",
+    "Reverse Orbit Reveal": "كشف مداري عكسي"
    }
-  ,
-    "presets": {
-      "Polar Unroll": "فك قطبي",
-      "Circular Unwrap": "كشف دائري",
-      "Reverse Orbit Reveal": "كشف مداري عكسي"
-    }
   },
   "polardisplacement": {
    "description": "يدير ويشد الطبقات خلف هذه الطبقة حول نقطة مركزية بألوان الطبقة، ثم يخفي الطبقة.",
@@ -6470,13 +6479,12 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Center Punch": "ضربة مركزية",
+    "Outward Burst": "انفجار للخارج",
+    "Soft Zoom": "تكبير ناعم"
    }
-  ,
-    "presets": {
-      "Center Punch": "ضربة مركزية",
-      "Outward Burst": "انفجار للخارج",
-      "Soft Zoom": "تكبير ناعم"
-    }
   },
   "radialrays": {
    "description": "يرسم أشعة شمسية صلبة تنطلق من نقطة فوق الأجزاء المعتمة من الطبقة.",
@@ -7141,6 +7149,11 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "RGB Impact": "صدمة RGB",
+    "Diagonal RGB": "فصل RGB قطري",
+    "Neon Fringe": "حواف نيون"
    }
   },
   "ribbon": {
@@ -7270,6 +7283,11 @@
     "spacing": {
      "label": "تباعد الخطوط"
     }
+   },
+   "presets": {
+    "CRT Pulse": "نبض شاشة CRT",
+    "Rolling Signal": "إشارة متحركة",
+    "Fine Monitor": "خطوط شاشة دقيقة"
    }
   },
   "scatter3d": {
@@ -7543,13 +7561,12 @@
     "shutter": {
      "label": "زاوية الغالق"
     }
+   },
+   "presets": {
+    "Crisp Shutter": "غالق حاد",
+    "Natural Shutter": "غالق طبيعي",
+    "Long Trail": "أثر طويل"
    }
-  ,
-    "presets": {
-      "Crisp Shutter": "غالق حاد",
-      "Natural Shutter": "غالق طبيعي",
-      "Long Trail": "أثر طويل"
-    }
   },
   "simplestarfield": {
    "description": "ينثر نجومًا صغيرة في طبقات عمق فوق الأجزاء المعتمة من الطبقة. يحرّك «الموضع» الحقل مع اختلاف المنظر، ويطير «العمق» عبره، ويقرّب «المقياس» منه، ويشكّل «الحجم» و«التنعيم» كل نجمة، ويحدد «المقدار» عددها.",
@@ -7970,13 +7987,12 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Quick Spin": "دوران سريع",
+    "Orbit Sweep": "دوران مداري",
+    "Gentle Twist": "التواء لطيف"
    }
-  ,
-    "presets": {
-      "Quick Spin": "دوران سريع",
-      "Orbit Sweep": "دوران مداري",
-      "Gentle Twist": "التواء لطيف"
-    }
   },
   "spinstreaks": {
    "description": "ينشئ خطوطًا مقوسة بتدوير نسخ من الطبقة حول نقطة ودمجها عند التداخل؛ ويحدد R وG وB وA لكل قناة الاحتفاظ بأدنى قيمة أو أعلى قيمة أو المتوسط أو ترك القناة دون تغيير.",
@@ -8030,13 +8046,12 @@
     "sweep": {
      "label": "المسح"
     }
+   },
+   "presets": {
+    "Arc Spin Trails": "آثار دوران قوسية",
+    "Full Spin Burst": "انفجار دوران كامل",
+    "Soft Orbit Trails": "آثار مدار ناعمة"
    }
-  ,
-    "presets": {
-      "Arc Spin Trails": "آثار دوران قوسية",
-      "Full Spin Burst": "انفجار دوران كامل",
-      "Soft Orbit Trails": "آثار مدار ناعمة"
-    }
   },
   "splittone": {
    "aliases": [
@@ -10011,13 +10026,12 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Left To Right": "من اليسار إلى اليمين",
+    "Bottom Reveal": "كشف من الأسفل",
+    "Diagonal Soft Reveal": "كشف قطري ناعم"
    }
-  ,
-    "presets": {
-      "Left To Right": "من اليسار إلى اليمين",
-      "Bottom Reveal": "كشف من الأسفل",
-      "Diagonal Soft Reveal": "كشف قطري ناعم"
-    }
   },
   "zoomstreaks": {
    "description": "ينشئ خطوطًا تندفع من نقطة بتكبير نسخ من الطبقة حولها والاحتفاظ بأكثر البكسلات سطوعًا. يعطي المتوسط ضبابية تكبير. ويحدد R وG وB وA لكل قناة الاحتفاظ بأدنى قيمة أو أعلى قيمة أو المتوسط أو ترك القناة دون تغيير.",
@@ -10080,13 +10094,12 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Turbo Zoom Trails": "آثار تكبير توربينية",
+    "Bright Zoom Burst": "انفجار تكبير ساطع",
+    "Soft Zoom Echo": "صدى تكبير ناعم"
    }
-  ,
-    "presets": {
-      "Turbo Zoom Trails": "آثار تكبير توربينية",
-      "Bright Zoom Burst": "انفجار تكبير ساطع",
-      "Soft Zoom Echo": "صدى تكبير ناعم"
-    }
   },
   "ring": {
    "description": "يلف الطبقة حول طوق ذي أوجه مسطحة، مثل أنبوب قصير، مع الضوء والعمق.",
