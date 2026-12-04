@@ -645,6 +645,11 @@
     "stretch": {
      "label": "التمديد"
     }
+   },
+   "presets": {
+    "Pixel Storm": "عاصفة البكسلات",
+    "Monochrome Static": "تشويش أحادي اللون",
+    "Digital Blocks": "كتل رقمية"
    }
   },
   "blur": {
@@ -1133,6 +1138,11 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Rainbow Punch": "ضربة قوس قزح",
+    "Neon Pull": "سحب نيون",
+    "Subtle Chromatic": "انحراف لوني خفيف"
    }
   },
   "circularripple": {
@@ -1999,6 +2009,11 @@
     "start": {
      "label": "البداية"
     }
+   },
+   "presets": {
+    "Motion Smear": "لطخة الحركة",
+    "Pixel Drag": "سحب البكسلات",
+    "Heavy Data Melt": "ذوبان البيانات القوي"
    }
   },
   "deepglow": {
@@ -2121,6 +2136,11 @@
       "كلا الجانبين"
      ]
     }
+   },
+   "presets": {
+    "Horizontal Rush": "اندفاع أفقي",
+    "Vertical Rush": "اندفاع عمودي",
+    "Diagonal Sweep": "مسح قطري"
    }
   },
   "displacementmap": {
@@ -3004,6 +3024,11 @@
     "alZ": {
      "label": "الموضع Z"
     }
+   },
+   "presets": {
+    "Horizontal Card Flip": "قلب بطاقة أفقي",
+    "Vertical Card Flip": "قلب بطاقة عمودي",
+    "Diagonal Flip": "قلب قطري"
    }
   },
   "fontweight": {
@@ -3325,6 +3350,11 @@
     "seed": {
      "label": "البذرة"
     }
+   },
+   "presets": {
+    "RGB Tear": "تمزق RGB",
+    "Signal Break": "انقطاع الإشارة",
+    "Soft Digital Drift": "انحراف رقمي ناعم"
    }
   },
   "glow": {
@@ -5174,6 +5204,11 @@
     "tune": {
      "label": "الضبط"
     }
+   },
+   "presets": {
+    "Clean Motion": "حركة ناعمة",
+    "Cinematic Shutter": "غالق سينمائي",
+    "Action Trail": "أثر حركة قوي"
    }
   },
   "movealongpath": {
@@ -5632,6 +5667,11 @@
     "frontShadow": {
      "label": "الظل الأمامي"
     }
+   },
+   "presets": {
+    "Corner Page Turn": "قلب الصفحة من الزاوية",
+    "Wide Paper Curl": "طيّة ورقية واسعة",
+    "Quick Page Flip": "قلب صفحة سريع"
    }
   },
   "palettemap": {
@@ -6131,6 +6171,11 @@
     "mirror": {
      "label": "انعكاس"
     }
+   },
+   "presets": {
+    "Polar Unroll": "فك قطبي",
+    "Circular Unwrap": "كشف دائري",
+    "Reverse Orbit Reveal": "كشف مداري عكسي"
    }
   },
   "polardisplacement": {
@@ -6434,6 +6479,11 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Center Punch": "ضربة مركزية",
+    "Outward Burst": "انفجار للخارج",
+    "Soft Zoom": "تكبير ناعم"
    }
   },
   "radialrays": {
@@ -7099,6 +7149,11 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "RGB Impact": "صدمة RGB",
+    "Diagonal RGB": "فصل RGB قطري",
+    "Neon Fringe": "حواف نيون"
    }
   },
   "ribbon": {
@@ -7228,6 +7283,11 @@
     "spacing": {
      "label": "تباعد الخطوط"
     }
+   },
+   "presets": {
+    "CRT Pulse": "نبض شاشة CRT",
+    "Rolling Signal": "إشارة متحركة",
+    "Fine Monitor": "خطوط شاشة دقيقة"
    }
   },
   "scatter3d": {
@@ -7501,6 +7561,11 @@
     "shutter": {
      "label": "زاوية الغالق"
     }
+   },
+   "presets": {
+    "Crisp Shutter": "غالق حاد",
+    "Natural Shutter": "غالق طبيعي",
+    "Long Trail": "أثر طويل"
    }
   },
   "simplestarfield": {
@@ -7922,6 +7987,11 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Quick Spin": "دوران سريع",
+    "Orbit Sweep": "دوران مداري",
+    "Gentle Twist": "التواء لطيف"
    }
   },
   "spinstreaks": {
@@ -7976,6 +8046,11 @@
     "sweep": {
      "label": "المسح"
     }
+   },
+   "presets": {
+    "Arc Spin Trails": "آثار دوران قوسية",
+    "Full Spin Burst": "انفجار دوران كامل",
+    "Soft Orbit Trails": "آثار مدار ناعمة"
    }
   },
   "splittone": {
@@ -9951,6 +10026,11 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Left To Right": "من اليسار إلى اليمين",
+    "Bottom Reveal": "كشف من الأسفل",
+    "Diagonal Soft Reveal": "كشف قطري ناعم"
    }
   },
   "zoomstreaks": {
@@ -10014,6 +10094,11 @@
       "قياسي"
      ]
     }
+   },
+   "presets": {
+    "Turbo Zoom Trails": "آثار تكبير توربينية",
+    "Bright Zoom Burst": "انفجار تكبير ساطع",
+    "Soft Zoom Echo": "صدى تكبير ناعم"
    }
   },
   "ring": {
