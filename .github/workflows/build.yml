@@ -21,6 +21,9 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   foss-apk:
     if: ${{ !inputs.diagnostic }}
@@ -65,6 +68,13 @@ jobs:
         run: ./gradlew :app:assembleFossRelease --no-daemon
       - name: Check unsigned APK packaging
         run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/foss/release/*.apk
+      - name: Sign installable APK
+        run: |
+          keytool -genkeypair -keystore /tmp/absentmotion-test.keystore -storepass android -keypass android -alias absentmotion-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AbsentMotion Test Build,O=AbsentMotion,C=US"
+          for apk in android/build/outputs/apk/foss/release/*.apk; do
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks /tmp/absentmotion-test.keystore --ks-key-alias absentmotion-test --ks-pass pass:android --key-pass pass:android "$apk"
+          done
+          python3 tools/apk_check.py --any-signer android/build/outputs/apk/foss/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: foss-apk
@@ -117,6 +127,13 @@ jobs:
         run: ./gradlew :app:assembleCompatRelease :app:assembleCompat32Release --no-daemon
       - name: Check unsigned APK packaging
         run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/compat/release/*.apk android/build/outputs/apk/compat32/release/*.apk
+      - name: Sign installable APKs
+        run: |
+          keytool -genkeypair -keystore /tmp/absentmotion-test.keystore -storepass android -keypass android -alias absentmotion-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AbsentMotion Test Build,O=AbsentMotion,C=US"
+          for apk in android/build/outputs/apk/compat/release/*.apk android/build/outputs/apk/compat32/release/*.apk; do
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks /tmp/absentmotion-test.keystore --ks-key-alias absentmotion-test --ks-pass pass:android --key-pass pass:android "$apk"
+          done
+          python3 tools/apk_check.py --any-signer android/build/outputs/apk/compat/release/*.apk android/build/outputs/apk/compat32/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: compat-apk
@@ -173,6 +190,13 @@ jobs:
           for apk in android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk; do mv "$apk" "${apk%-release*}-x86_64-release${apk##*-release}"; done
       - name: Check unsigned APK packaging
         run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk
+      - name: Sign installable x86_64 APKs
+        run: |
+          keytool -genkeypair -keystore /tmp/absentmotion-test.keystore -storepass android -keypass android -alias absentmotion-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AbsentMotion Test Build,O=AbsentMotion,C=US"
+          for apk in android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk; do
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks /tmp/absentmotion-test.keystore --ks-key-alias absentmotion-test --ks-pass pass:android --key-pass pass:android "$apk"
+          done
+          python3 tools/apk_check.py --any-signer android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: x86_64-apk
@@ -293,3 +317,30 @@ jobs:
             android/build/reports/tests
             android/build/reports/lint-results-*.xml
             build/test-repeats
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [foss-apk, compat-apk, x86_64-apk]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download FOSS APK
+        uses: actions/download-artifact@v4
+        with:
+          name: foss-apk
+          path: dist/foss
+      - name: Download compatibility APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: compat-apk
+          path: dist/compat
+      - name: Download x86_64 APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: x86_64-apk
+          path: dist/x86_64
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "AbsentMotion $GITHUB_REF_NAME" --notes "Installable AbsentMotion APK builds. Choose the APK matching your device architecture and Android version."
+          find dist -type f -name '*.apk' -print0 | xargs -0 -r -n 1 gh release upload "$GITHUB_REF_NAME"
