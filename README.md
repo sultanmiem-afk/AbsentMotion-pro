@@ -5,6 +5,12 @@
 # AbsentMotion
 
 <p align="center">
+  <a href="https://github.com/sultanmiem-afk/AbsentMotion-pro/releases/latest">
+    <img alt="Download our Android APK" src="https://img.shields.io/badge/Download-Our%20Android%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white">
+  </a>
+</p>
+
+<p align="center">
   <a href="https://github.com/Comett1225/AbsentMotion/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Comett1225/AbsentMotion?label=latest%20version&style=for-the-badge&color=f07850"></a>
   <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Comett1225/AbsentMotion/total?label=downloads&style=for-the-badge&color=2b2b33"></a>
   <a href="LICENSE"><img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-2b2b33?style=for-the-badge"></a>
